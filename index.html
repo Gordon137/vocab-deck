@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>词汇卷 · 背单词</title>
+<meta name="description" content="高中英语备考词表 · 245 词，英译中 / 中译英，顺序 / 随机记忆">
+<meta name="theme-color" content="#F1F4F9">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="词汇卷">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root {
+  --paper: #F1F4F9;
+  --sheet: #FFFFFF;
+  --ink: #152A4E;
+  --ink-2: #35496C;
+  --muted: #6C7C93;
+  --faint: #97A5B8;
+  --line: #D8E0EB;
+  --line-soft: #E9EEF5;
+  --hi: #FFE066;
+  --seal: #C43D2E;
+  --seal-soft: #FBEDEA;
+  --font-en: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  --font-zh: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "楷体", var(--font-zh);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(104px + var(--safe-bottom));
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, #D2DBE8 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: var(--font-zh);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+::selection { background: var(--hi); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
+.app {
+  max-width: 620px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+/* ── Top ─────────────────────────────────── */
+.top {
+  padding-top: calc(var(--safe-top) + 8px);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.brand-seal {
+  width: 32px; height: 32px;
+  flex: none;
+  border-radius: 7px;
+  background: var(--seal);
+  color: #fff;
+  font: 700 19px/32px var(--font-kai);
+  text-align: center;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .32), 0 5px 10px -5px rgba(196, 61, 46, .65);
+}
+
+.brand h1 {
+  margin: 0;
+  font: 700 19px/1.15 var(--font-zh);
+  letter-spacing: .1em;
+}
+
+.brand-text p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.progress {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.progress-line { display: flex; align-items: baseline; gap: 5px; }
+.progress-label { font-size: 11px; color: var(--muted); }
+
+.progress-num {
+  font: 700 19px/1 var(--font-en);
+  color: var(--ink);
+}
+.progress-num small {
+  font: 400 13px/1 var(--font-en);
+  color: var(--faint);
+}
+
+.progress-bar {
+  width: 104px; height: 6px;
+  margin-top: 5px;
+  border-radius: 99px;
+  background: #DCE4EE;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  border-radius: 99px;
+  background: var(--ink);
+  transition: width .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ── Controls ────────────────────────────── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  padding: 7px 8px 3px;
+  background: rgba(255, 255, 255, .74);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.control-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #E4EAF2;
+}
+
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.seg button.is-active {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(21, 42, 78, .18);
+}
+
+.control-row {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 1px 2px 1px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+.switch-track {
+  width: 32px; height: 19px;
+  flex: none;
+  border-radius: 99px;
+  background: #C7D1DF;
+  position: relative;
+  transition: background .18s;
+}
+.switch-track::after {
+  content: "";
+  position: absolute;
+  left: 2px; top: 2px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 25, 50, .28);
+  transition: transform .18s;
+}
+.switch input:checked + .switch-track { background: var(--ink); }
+.switch input:checked + .switch-track::after { transform: translateX(13px); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--seal); outline-offset: 2px; }
+.switch.is-hidden { visibility: hidden; pointer-events: none; }
+
+.reset-link {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  font-size: 11.5px;
+  color: var(--faint);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color .15s;
+}
+.reset-link:active { color: var(--seal); }
+
+/* ── Stage / Sheet ───────────────────────── */
+.stage {
+  flex: 1;
+  padding-top: 8px;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 14px 30px -22px rgba(16, 36, 68, .38), 0 1px 2px rgba(16, 36, 68, .04);
+  overflow: hidden;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #FBFCFE 0%, #FFFFFF 100%);
+}
+
+.sheet-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sheet-title::before {
+  content: "";
+  width: 4px; height: 12px;
+  border-radius: 1px;
+  background: var(--seal);
+}
+
+.sheet-meta {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows[hidden] { display: none; }
+
+.row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, .9fr) minmax(0, 1.1fr) 42px;
+  align-items: center;
+  column-gap: 4px;
+  min-height: 74px;
+  padding: 9px 6px 9px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  transition: background .2s;
+}
+.row:last-child { border-bottom: 0; }
+.row.is-mastered { background: #FCF7F4; }
+
+.row-no {
+  font: italic 400 12px/1 var(--font-en);
+  color: var(--faint);
+  letter-spacing: .01em;
+  align-self: center;
+}
+
+.prompt { min-width: 0; padding-right: 1px; }
+
+.prompt-text { display: block; overflow-wrap: anywhere; }
+
+.app[data-dir="en2zh"] .prompt-text {
+  font: 700 22px/1.2 var(--font-en);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.app[data-dir="zh2en"] .prompt-text {
+  font: 400 15.5px/1.5 var(--font-kai);
+  color: var(--ink);
+}
+.row.is-mastered .prompt-text { color: #5F7089; }
+
+.answer {
+  position: relative;
+  min-width: 0;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.answer-text {
+  display: inline;
+  padding: 1px 4px;
+  margin-left: -4px;
+  border-radius: 3px;
+  background-image: linear-gradient(transparent 6%, var(--hi) 6%, var(--hi) 94%, transparent 94%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .12s ease, transform .12s ease, background-size 0s linear .12s;
+}
+
+.app[data-dir="en2zh"] .answer-text {
+  font: 400 14.5px/1.5 var(--font-kai);
+  color: #1B2E4F;
+}
+.app[data-dir="zh2en"] .answer-text {
+  font: 700 18px/1.24 var(--font-en);
+  color: var(--ink);
+}
+
+.row.is-revealed .answer-text {
+  opacity: 1;
+  transform: none;
+  background-size: 100% 100%;
+  transition: opacity .3s ease, transform .3s ease, background-size .55s cubic-bezier(.22, .75, .25, 1);
+  transition-delay: var(--rd, 0ms), var(--rd, 0ms), var(--rd, 0ms);
+}
+
+.answer-wait {
+  position: absolute;
+  left: 3px; top: 50%;
+  width: min(100px, 72%);
+  height: 2px;
+  margin-top: 3px;
+  background: repeating-linear-gradient(90deg, #C8D2E0 0 5px, transparent 5px 9px);
+  transition: opacity .15s;
+}
+.row.is-revealed .answer-wait { opacity: 0; }
+
+/* 印章：小屏隐藏，大屏显示 */
+.stamp { display: none; }
+
+.master {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 42px;
+  padding: 4px 0;
+  position: relative;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.master input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+.master-box {
+  width: 20px; height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #A8B5C7;
+  border-radius: 5.5px;
+  background: #fff;
+  transition: background .15s, border-color .15s;
+}
+.master-box svg {
+  width: 12px; height: 12px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset .2s ease;
+}
+.master input:checked + .master-box { background: var(--seal); border-color: var(--seal); }
+.master input:checked + .master-box svg { stroke-dashoffset: 0; }
+.master input:focus-visible + .master-box { outline: 2px solid var(--seal); outline-offset: 2px; }
+.row.is-mastered .master-label { color: var(--seal); font-weight: 700; }
+
+/* ── Empty state ─────────────────────────── */
+.empty { padding: 44px 22px 50px; text-align: center; }
+.empty[hidden] { display: none; }
+
+.empty-seal {
+  width: 76px; height: 76px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--seal);
+  outline: 1.5px solid var(--seal);
+  outline-offset: -6px;
+  border-radius: 50%;
+  color: var(--seal);
+  font: 700 23px/1.1 var(--font-kai);
+  transform: rotate(-8deg);
+  opacity: .88;
+}
+.empty h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: .03em; }
+.empty p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 240px;
+  margin: 0 auto;
+}
+.btn-outline, .btn-ghost {
+  height: 44px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-outline {
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+.btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--seal);
+}
+
+.footnote { display: none; }
+
+/* ── Dock ────────────────────────────────── */
+.dock {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  padding: 6px 12px calc(8px + var(--safe-bottom));
+  background: rgba(241, 244, 249, .9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-top: 1px solid rgba(216, 224, 235, .9);
+}
+
+.dock-inner {
+  max-width: 596px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pager.is-hidden { visibility: hidden; }
+
+.pager-btn {
+  flex: 1;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .86);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color .15s, color .15s, transform .12s;
+}
+.pager-btn:active:not(:disabled) { transform: scale(.98); border-color: var(--ink); color: var(--ink); }
+.pager-btn:disabled { opacity: .35; }
+
+.pager-info {
+  flex: none;
+  min-width: 84px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-translate {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font: 700 16px/1 var(--font-zh);
+  letter-spacing: .32em;
+  text-indent: .32em;
+  box-shadow: 0 10px 20px -12px rgba(21, 42, 78, .65);
+  transition: transform .12s, background .15s, box-shadow .15s, color .15s;
+}
+.btn-translate:active:not(:disabled) { transform: scale(.985); }
+.btn-translate:disabled { opacity: .35; box-shadow: none; }
+.btn-translate.is-open {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* ── Toast ───────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(112px + var(--safe-bottom));
+  z-index: 60;
+  max-width: 82vw;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: rgba(19, 38, 72, .94);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity .2s, transform .2s;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Tablet / desktop ────────────────────── */
+@media (min-width: 640px) {
+  body { padding-bottom: calc(96px + var(--safe-bottom)); }
+  .app { max-width: 700px; padding: 0 22px; }
+  .top { padding-top: calc(var(--safe-top) + 20px); }
+  .masthead { padding: 0 4px; }
+  .brand { gap: 12px; }
+  .brand-seal { width: 42px; height: 42px; border-radius: 9px; font: 700 24px/42px var(--font-kai); }
+  .brand h1 { font-size: 24px; }
+  .brand-text p { margin-top: 5px; font-size: 12.5px; }
+  .progress-label { font-size: 12.5px; }
+  .progress-num { font-size: 24px; }
+  .progress-num small { font-size: 14px; }
+  .progress-bar { width: 150px; height: 7px; margin-top: 7px; }
+  .controls { padding: 10px 14px 7px; gap: 8px 16px; margin-top: 14px; border-radius: 14px; }
+  .control-group { gap: 6px; }
+  .control-label { font-size: 12.5px; }
+  .seg button { padding: 7px 13px; font-size: 13.5px; }
+  .control-row { padding-top: 3px; }
+  .switch { font-size: 13px; }
+  .switch-track { width: 34px; height: 20px; }
+  .switch-track::after { width: 16px; height: 16px; }
+  .switch input:checked + .switch-track::after { transform: translateX(14px); }
+  .reset-link { font-size: 12px; }
+  .stage { padding-top: 14px; }
+  .sheet { border-radius: 18px; }
+  .sheet-head { padding: 12px 20px; }
+  .sheet-title { font-size: 12.5px; letter-spacing: .09em; }
+  .sheet-meta { font-size: 12.5px; }
+  .row {
+    grid-template-columns: 30px minmax(0, .93fr) minmax(0, 1.07fr) 88px;
+    column-gap: 10px;
+    min-height: 84px;
+    padding: 14px 18px 14px 16px;
+  }
+  .row-no { font-size: 14.5px; }
+  .prompt { padding-right: 4px; }
+  .app[data-dir="en2zh"] .prompt-text { font-size: 25px; line-height: 1.25; }
+  .app[data-dir="zh2en"] .prompt-text { font-size: 17.5px; line-height: 1.55; }
+  .app[data-dir="zh2en"] .answer-text { font-size: 23px; line-height: 1.26; }
+  .app[data-dir="en2zh"] .answer-text { font-size: 16.5px; line-height: 1.55; }
+  .answer { min-height: 40px; padding-right: 0; }
+  .row.is-mastered .answer { padding-right: 84px; }
+  .answer-wait { width: min(170px, 62%); left: 4px; }
+  .master {
+    flex-direction: row;
+    width: 88px;
+    gap: 7px;
+    padding: 8px 0;
+    font-size: 12.5px;
+  }
+  .master-box { width: 20px; height: 20px; border-radius: 5px; }
+  .stamp {
+    display: block;
+    position: absolute;
+    right: 2px; top: 50%;
+    padding: 5px 8px 5px 11px;
+    border: 2px solid var(--seal);
+    border-radius: 50%;
+    outline: 1px solid var(--seal);
+    outline-offset: -4px;
+    font: 700 14px/1 var(--font-kai);
+    letter-spacing: .14em;
+    color: var(--seal);
+    transform: translateY(-50%) rotate(-7deg) scale(1);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .row.is-mastered .stamp { opacity: .8; }
+  .row.stamp-in .stamp { animation: stamp .32s cubic-bezier(.2, 1.5, .4, 1); }
+  .footnote {
+    display: block;
+    margin: 14px 0 6px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--faint);
+    letter-spacing: .03em;
+  }
+  .dock { padding: 9px 22px calc(10px + var(--safe-bottom)); }
+  .dock-inner { max-width: 656px; flex-direction: row-reverse; align-items: center; gap: 12px; }
+  .btn-translate { flex: 1; height: 50px; font-size: 17px; }
+  .pager { flex: none; gap: 6px; }
+  .pager-btn { flex: none; padding: 0 13px; height: 40px; border-radius: 10px; font-size: 13px; }
+  .pager-info { min-width: 92px; font-size: 13px; }
+  .empty-actions { flex-direction: row; justify-content: center; max-width: none; }
+  .empty-actions button { padding: 0 18px; }
+  .toast { bottom: calc(88px + var(--safe-bottom)); }
+}
+
+@keyframes stamp {
+  0% { opacity: 0; transform: translateY(-50%) rotate(-7deg) scale(1.65); }
+  65% { opacity: .9; transform: translateY(-50%) rotate(-7deg) scale(.94); }
+  100% { opacity: .8; transform: translateY(-50%) rotate(-7deg) scale(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: #FAFBFD; }
+  .row.is-mastered:hover { background: #FAF3F0; }
+  .seg button:hover { color: var(--ink); }
+  .pager-btn:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+  .reset-link:hover { color: var(--seal); }
+  .btn-translate:hover:not(:disabled) { background: #1D3A6B; }
+  .btn-translate.is-open:hover:not(:disabled) { background: #F3F6FB; }
+  .btn-outline:hover { background: var(--ink); color: #fff; }
+  .btn-ghost:hover { background: var(--seal-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app" data-dir="en2zh">
+  <header class="top">
+    <div class="masthead">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">词</div>
+        <div class="brand-text">
+          <h1>词汇卷</h1>
+          <p id="brandSub">高中英语备考词表 · 共 245 词</p>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="progress-line">
+          <span class="progress-label">已掌握</span>
+          <span class="progress-num"><span id="masteredCount">0</span><small> / <span id="totalCount">245</span></small></span>
+        </div>
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="学习设置">
+      <div class="control-group">
+        <span class="control-label">方向</span>
+        <div class="seg" id="dirSeg" role="group" aria-label="翻译方向">
+          <button type="button" data-dir="en2zh" class="is-active" aria-pressed="true">英译中</button>
+          <button type="button" data-dir="zh2en" aria-pressed="false">中译英</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">模式</span>
+        <div class="seg" id="modeSeg" role="group" aria-label="记忆模式">
+          <button type="button" data-mode="seq" class="is-active" aria-pressed="true">顺序记忆</button>
+          <button type="button" data-mode="rand" aria-pressed="false">随机记忆</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <label class="switch" id="filterWrap">
+          <input type="checkbox" id="filterToggle">
+          <span class="switch-track"></span>
+          <span>只看未掌握</span>
+        </label>
+        <button class="reset-link" id="resetBtn" type="button">重置进度</button>
+      </div>
+    </section>
+  </header>
+
+  <main class="stage">
+    <section class="sheet" id="sheet" aria-label="单词列表">
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheetTitle">英译中 · 顺序记忆</div>
+        <div class="sheet-meta" id="sheetMeta"></div>
+      </div>
+      <ol class="rows" id="rows" aria-live="polite"></ol>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-seal" aria-hidden="true">通关</div>
+        <h2 id="emptyTitle">未掌握的词已清零</h2>
+        <p id="emptyDesc"></p>
+        <div class="empty-actions">
+          <button class="btn-outline" id="emptyReview" type="button">回顾全部单词</button>
+          <button class="btn-ghost" id="emptyReset" type="button">重置掌握进度</button>
+        </div>
+      </div>
+    </section>
+    <p class="footnote">进度自动保存在本机 · 每次 5 词，积少成多</p>
+  </main>
+
+  <footer class="dock" id="dock">
+    <div class="dock-inner">
+      <div class="pager" id="pager">
+        <button class="pager-btn" id="prevBtn" type="button">← 上一页</button>
+        <span class="pager-info" id="pagerInfo">第 1 / 49 页</span>
+        <button class="pager-btn" id="nextBtn" type="button">下一页 →</button>
+      </div>
+      <button class="btn-translate" id="translateBtn" type="button" aria-pressed="false">翻译</button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.WORDS = [["1","be absent from","缺席；不在"],["2","absorption","n. 吸收；专注"],["3","abstract","n. 摘要；adj. 抽象的"],["4","accent","n. 口音；腔调；重音"],["5","access","n. 接近（的机会）；使用权；通道  have access to 有权使用；可以接近"],["6","accountant","n. 会计（师）"],["7","affair","n. 事务；事件"],["8","affection","n. 喜爱；感情"],["9","affectionate","adj. 充满深情的；亲爱的"],["10","applicant","n. 申请人  application n. 申请；应用"],["11","appointment","n. 约会；职位；任命"],["12","archway","n. 拱道；拱门"],["13","arithmetic","n. 算术；计算"],["14","ascend","v. 攀登；上升"],["15","ascertain","v. 查明；确定"],["16","assist","v. 帮助  assistant n. 助手；助理  assistance n. 帮助；援助"],["17","astronomer","n. 天文学家  astronomy n. 天文学  astronomical adj. 天文学的；巨大的"],["18","attempted","adj. 未遂的  attempt n./vt. 企图；尝试"],["19","attendant","adj. 出席的；伴随的  n. 随从；服务员"],["20","audio-visual","adj. 视听的"],["21","baggy","adj. 宽松的；肥大的"],["22","bald","adj. 秃头的；光秃的"],["23","batter","vt. 连续猛击；殴打"],["24","bedding","n. 床上用品；被褥"],["25","behalf","n. 利益；方面（on behalf of 代表）"],["26","bind","vt. 使结合；捆绑  be bound to 有义务；必定"],["27","blacksmith","n. 铁匠"],["28","blame","vt. 责备；归咎于  n. 责任"],["29","blush","v./n. 脸红"],["30","bold","adj. 大胆的；用黑体字排印的"],["31","boulevard","n. 林荫大道"],["32","bracket","n. 括号；支架"],["33","brake","n. 刹车；制动器  v. 刹车"],["34","bribe","vt./n. 贿赂"],["35","brigade","n. 队；旅"],["36","brow","n. 眉毛；额头"],["37","browse","v. 随便翻阅；浏览"],["38","bucket","n. 水桶"],["39","calamity","n. 灾难；灾祸"],["40","cane","n. 手杖；藤条"],["41","carpenter","n. 木匠"],["42","cement","n. 水泥；胶合剂"],["43","cemetery","n. 墓地；公墓"],["44","chill","n. 寒冷；寒意  v. 使变冷"],["45","chin","n. 下巴；颏"],["46","Christian","n. 基督徒  adj. 基督教的"],["47","cocoon","n. 茧"],["48","commodity","n. 商品；日用品"],["49","compact disk (CD)","n. 光盘（CD）；激光唱片"],["50","compliment","n. 赞美；恭维  vt. 称赞"],["51","conceal","vt. 隐藏；隐瞒"],["52","confess","v. 承认；坦白  confession n. 忏悔；承认"],["53","congestion","n. 拥挤；堵塞；充血"],["54","contract","n. 合同；契约  v. 收缩；订合同"],["55","contest","n. 比赛；竞赛  v. 争辩；争夺"],["56","cosmetic","n. 化妆品  adj. 化妆用的；美容的"],["57","costume","n. 服装；戏装"],["58","cradle","n. 摇篮；发源地"],["59","creek","n. 小溪；小湾"],["60","cultivate","vt. 耕作；栽培；培养"],["61","cushion","n. 垫子；坐垫  vt. 缓冲"],["62","decent","adj. 体面的；正派的；相当好的"],["63","delegate","n. 代表  vt. 委派；授权"],["64","descend","v. 下降；下来；遗传"],["65","dialect","n. 方言；土话"],["66","dictation","n. 听写；口述"],["67","diploma","n. 毕业证书；文凭"],["68","diplomat","n. 外交官"],["69","discus","n. 铁饼（若原意为 discuss，则为“讨论”）"],["70","ditch","n. 沟；渠  vt. 抛弃"],["71","dock","n. 码头；船坞  v. 进港；停靠"],["72","doze","v./n. 瞌睡；打盹"],["73","dusk","n. 黄昏；傍晚"],["74","dye","n. 染料  vt. 染；给…染色"],["75","dynamite","n. 炸药；引起轰动的人（事）"],["76","edible","adj. 可食用的  n. 食物"],["77","elastic","adj. 有弹性的；灵活的  n. 松紧带"],["78","elbow","n. 肘；肘部  v. 用肘挤"],["79","elegant","adj. 优雅的；文雅的"],["80","embassy","n. 大使馆；大使馆全体人员"],["81","emigrate","v. 移居国外；移民"],["82","encyclopedia","n. 百科全书"],["83","erect","vt. 建造；竖立  adj. 直立的"],["84","exclamatory","adj. 感叹的；惊叹的"],["85","expedition","n. 远征；探险；考察队"],["86","explosive","adj. 爆炸的；易爆的  n. 炸药"],["87","extract","vt. 提取；抽出；摘录  n. 摘录；提取物"],["88","extravagant","adj. 奢侈的；挥霍的；过度的"],["89","fax","n. 传真（机）  vt. 传真发送"],["90","flutter","v./n. 飘动；拍翅；慌乱"],["91","fume","n. 烟；气体  v. 冒烟；发怒"],["92","gamble","v./n. 赌博；冒险"],["93","gang","n. 一帮；一伙；团伙"],["94","garment","n. 衣服；服装"],["95","gasp","v./n. 喘气；惊讶得说不出话"],["96","ginger","n. 姜；生姜"],["97","glide","v./n. 滑行；滑翔"],["98","glitter","v. 闪烁；闪耀  n. 闪光"],["99","grant","vt. 授予；同意；承认  n. 拨款"],["100","grumble","v./n. 抱怨；发牢骚"],["101","gulf","n. 海湾；鸿沟"],["102","haste","n. 急速；急忙"],["103","headquarters","n. 总部；司令部"],["104","heap","n. 堆；大量  vt. 堆积"],["105","hibernate","v. 冬眠；蛰伏"],["106","high-rise","n. 高层建筑  adj. 高层的"],["107","hijack","vt. 劫持；强行控制"],["108","hockey","n. 曲棍球；冰球"],["109","hoop","n. 圈；箍；篮筐"],["110","hose","n. 软管；水龙带"],["111","hostage","n. 人质"],["112","idle","adj. 闲置的；懒惰的；无用的  v. 虚度"],["113","ignorant","adj. 无知的；不了解的"],["114","illiterate","adj. 文盲的；不识字的  n. 文盲"],["115","immense","adj. 巨大的；广大的"],["116","imperial","adj. 帝国的；皇帝的"],["117","imposing","adj. 壮观的；气势宏伟的；令人印象深刻的"],["118","incline","v. 倾斜；倾向；使倾向于  n. 斜坡"],["119","incompetent","adj. 无能力的；不胜任的"],["120","inferior","adj. 劣等的；下级的  n. 下级"],["121","inherit","vt. 继承；经遗传获得"],["122","intimate","adj. 亲密的；私人的  n. 密友"],["123","inverse","adj. 相反的；倒数的  n. 倒数"],["124","irrational","adj. 不合理的；无理性的"],["125","jail","n. 监狱  vt. 监禁"],["126","jaw","n. 颌；下巴；颚"],["127","jerk","v./n. 猛拉；急推；抽动"],["128","jury","n. 陪审团；评审团"],["129","kidnap","vt. 绑架；诱拐"],["130","knock","v./n. 敲；击；撞击"],["131","lane","n. 小巷；车道；泳道"],["132","laser","n. 激光"],["133","leopard","n. 豹；美洲豹"],["134","longevity","n. 长寿；寿命"],["135","loop","n. 圈；环；回路  v. 成环"],["136","magnet","n. 磁铁；有吸引力的人（物）"],["137","magnificent","adj. 壮丽的；宏伟的；极好的"],["138","mansion","n. 大厦；宅第"],["139","margin","n. 页边空白；边缘；余地；差额"],["140","materialism","n. 物质主义；唯物主义"],["141","memorandum (memo)","n. 备忘录；便条"],["142","mend","v. 修理；修补；痊愈"],["143","merit","n. 优点；价值；功绩  vt. 值得"],["144","miracle","n. 奇迹；令人惊奇的人（事）"],["145","moist","adj. 潮湿的；湿润的"],["146","murmur","v./n. 低语；喃喃；小声抱怨"],["147","mute","adj. 沉默的；哑的  n. 哑巴  vt. 使减弱"],["148","mutual","adj. 相互的；共同的"],["149","naive","adj. 天真的；幼稚的；轻信的"],["150","napkin","n. 餐巾；纸巾"],["151","narrate","vt. 叙述；讲述"],["152","nourish","vt. 滋养；养育；培养"],["153","oasis","n. 绿洲；宜人之地"],["154","obese","adj. 肥胖的；臃肿的"],["155","oblige","vt. 迫使；施恩惠于"],["156","omit","vt. 省略；遗漏；忽略"],["157","orchestra","n. 管弦乐队"],["158","orient","vt. 使适应；确定方位；使朝向  n. 东方"],["159","ozone","n. 臭氧"],["160","palm","n. 手掌；棕榈树"],["161","paralyse","vt. 使麻痹；使瘫痪；使无能为力"],["162","passer-by","n. 过路人"],["163","peasant","n. 农民；乡下人"],["164","peel","v. 削皮；剥落  n. 果皮"],["165","peep","v./n. 偷看；窥视；吱吱叫"],["166","pension","n. 养老金；退休金"],["167","pesticide","n. 杀虫剂；农药"],["168","pillar","n. 柱子；支柱"],["169","plantation","n. 种植园；人造林"],["170","plough","n. 犁  v. 耕；犁"],["171","pointed","adj. 尖的；尖锐的；率直的"],["172","portion","n. 一部分；一份"],["173","pub","n. 酒吧；酒馆"],["174","pullover","n. 套衫；毛衣"],["175","pump","n. 泵；抽水机  vt. 用泵抽；打气"],["176","punctuation","n. 标点符号"],["177","quarrel","n./v. 争吵；吵架"],["178","quilt","n. 被子；床罩"],["179","rag","n. 破布；抹布"],["180","reduce sb. to sth.","使某人沦为；使某人陷入（某种境地）"],["181","recur","v. 再发生；重现；被想起"],["182","referee","n. 裁判员；仲裁人；推荐人"],["183","refund","n./vt. 退款；退还"],["184","relay","n. 接力赛；接力  vt. 转播；传达"],["185","remedy","n. 治疗法；补救办法  vt. 补救；治疗"],["186","reservoir","n. 水库；蓄水池；储藏"],["187","respectful / respective / respectable","respectful adj. 恭敬的；尊重人的  respective adj. 各自的；分别的  respectable adj. 值得尊敬的；体面的"],["188","revenge","n./vt. 报复；复仇"],["189","rib","n. 肋骨；肋状物"],["190","rifle","n. 步枪；来复枪"],["191","rise to one's feet","站起身来"],["192","rod","n. 杆；棒"],["193","rotten","adj. 腐烂的；糟糕的"],["194","rust","n. 铁锈  v. 生锈"],["195","sack","n. 麻袋；大袋  vt. 解雇"],["196","sake","n. 缘故；目的"],["197","scrub","v. 擦洗；刷洗"],["198","seal","n. 印章；封条；海豹  vt. 密封；盖章"],["199","senseless","adj. 无感觉的；不省人事的；无意义的"],["200","put one's plan on the shelf","束之高阁；搁置计划"],["201","shiver","v./n. 颤抖；哆嗦"],["202","shorthand","n. 速记"],["203","slang","n. 俚语；行话"],["204","sob","v./n. 啜泣；呜咽"],["205","socket","n. 插座；插孔；眼窝"],["206","spectator","n. 观众；旁观者"],["207","split","v. 分裂；劈开  n. 裂口"],["208","spray","v. 喷洒  n. 喷雾；水花"],["209","stall","n. 货摊；畜栏  v. 熄火；拖延"],["210","livestock","n. 家畜；牲畜"],["211","strand","n. 一股；一束；海滨  vt. 使搁浅；使滞留"],["212","strive","v. 努力；奋斗；抗争"],["213","summit","n. 顶峰；峰会"],["214","summons","n. 传票；召唤"],["215","suspend","vt. 暂停；中止；悬挂；使停职"],["216","sway","v./n. 摇摆；动摇；影响"],["217","tame","adj. 驯服的；温顺的  vt. 驯化"],["218","tense","adj. 紧张的  n. 时态  v. 使紧张"],["219","telegram","n. 电报"],["220","temperate","adj. 温和的；温带的；节制的"],["221","tenant","n. 房客；承租人"],["222","terrorism","n. 恐怖主义"],["223","a one-way ticket","单程票"],["224","timid","adj. 胆小的；羞怯的"],["225","bride-to-be / wife-to-be","准新娘；未婚妻"],["226","trademark","n. 商标；特征"],["227","tray","n. 托盘；碟"],["228","trolley","n. 手推车；电车"],["229","tropical","adj. 热带的；炎热的"],["230","in turn / by turns","in turn 依次；反过来  /  by turns 轮流地"],["231","underwear","n. 内衣"],["232","in vain","徒劳；白费"],["233","vapour","n. 蒸汽；水汽"],["234","vigour","n. 活力；精力"],["235","villa","n. 别墅"],["236","vine","n. 葡萄藤；藤本植物"],["237","vinegar","n. 醋"],["238","warfare","n. 战争；作战"],["239","weary","adj. 疲倦的；厌倦的"],["240","weep","v. 哭泣；流泪"],["241","whip","n. 鞭子  vt. 鞭打；搅打"],["242","whirl","v./n. 旋转；急转"],["243","worship","n./vt. 崇拜；礼拜"],["244","wreck","n. 失事船只；残骸  vt. 破坏；使失事"],["245","wrinkle","n. 皱纹  v. 起皱"]];
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var PAGE_SIZE = 5;
+  var LS_MASTERED = 'vocabDeck.mastered.v1';
+  var LS_PREFS = 'vocabDeck.prefs.v1';
+
+  function norm(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var WORDS = (window.WORDS || []).map(function (a) {
+    return { num: String(a[0]), en: a[1], zh: a[2], key: norm(a[1]) + '\u0001' + norm(a[2]) };
+  });
+  var wordByKey = new Map();
+  WORDS.forEach(function (w) { if (!wordByKey.has(w.key)) wordByKey.set(w.key, w); });
+
+  var state = {
+    dir: 'en2zh',
+    mode: 'seq',
+    filter: false,
+    mastered: new Set(),
+    page: 0,
+    pageKeys: [],
+    revealed: false,
+    randDeck: [],
+    randGroups: [],
+    randPos: -1
+  };
+
+  var toastTimer = null;
+  function $(sel) { return document.querySelector(sel); }
+
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* ── 本地存储 ───────────────────────────── */
+  function loadPrefs() {
+    try {
+      var p = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
+      if (p.dir === 'zh2en' || p.dir === 'en2zh') state.dir = p.dir;
+      if (p.mode === 'rand' || p.mode === 'seq') state.mode = p.mode;
+      if (typeof p.filter === 'boolean') state.filter = p.filter;
+    } catch (e) { /* ignore */ }
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(LS_PREFS, JSON.stringify({ dir: state.dir, mode: state.mode, filter: state.filter }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadMastered() {
+    var keys = [];
+    try {
+      var d = JSON.parse(localStorage.getItem(LS_MASTERED) || '{}');
+      if (Array.isArray(d.keys)) keys = d.keys;
+    } catch (e) { keys = []; }
+    var s = new Set();
+    keys.forEach(function (k) { if (wordByKey.has(k)) s.add(k); });
+    state.mastered = s;
+  }
+
+  function saveLocal() {
+    try {
+      localStorage.setItem(LS_MASTERED, JSON.stringify({ keys: Array.from(state.mastered), ts: Date.now() }));
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ── 掌握统计 ───────────────────────────── */
+  function countMastered() {
+    var n = 0;
+    for (var i = 0; i < WORDS.length; i++) if (state.mastered.has(WORDS[i].key)) n++;
+    return n;
+  }
+
+  function unmasteredKeys() {
+    return WORDS.filter(function (w) { return !state.mastered.has(w.key); }).map(function (w) { return w.key; });
+  }
+
+  /* ── 顺序模式：固定 5 词分块 ─────────────── */
+  function totalChunks() {
+    return Math.max(1, Math.ceil(WORDS.length / PAGE_SIZE));
+  }
+
+  function chunkKeys(p) {
+    var start = p * PAGE_SIZE;
+    var chunk = WORDS.slice(start, start + PAGE_SIZE);
+    if (state.filter) chunk = chunk.filter(function (w) { return !state.mastered.has(w.key); });
+    return chunk.map(function (w) { return w.key; });
+  }
+
+  function firstNonEmptyChunk(from) {
+    for (var p = from; p < totalChunks(); p++) if (chunkKeys(p).length) return p;
+    return -1;
+  }
+
+  function lastNonEmptyChunk(from) {
+    for (var p = from; p >= 0; p--) if (chunkKeys(p).length) return p;
+    return -1;
+  }
+
+  function buildSeqPage(p) {
+    var tp = totalChunks();
+    p = Math.max(0, Math.min(p, tp - 1));
+    if (!chunkKeys(p).length) {
+      var nx = firstNonEmptyChunk(p + 1);
+      if (nx !== -1) p = nx;
+      else {
+        var pv = lastNonEmptyChunk(p - 1);
+        if (pv !== -1) p = pv;
+      }
+    }
+    state.page = p;
+    state.pageKeys = chunkKeys(p);
+    state.revealed = false;
+  }
+
+  /* ── 随机模式：仅未掌握 ─────────────────── */
+  function pruneDeck() {
+    state.randDeck = state.randDeck.filter(function (k) {
+      return !state.mastered.has(k) && wordByKey.has(k);
+    });
+  }
+
+  function dealRandomGroup() {
+    pruneDeck();
+    var picked = [];
+    var used = new Set();
+    while (picked.length < PAGE_SIZE && state.randDeck.length) {
+      var k = state.randDeck.shift();
+      if (state.mastered.has(k) || used.has(k)) continue;
+      picked.push(k); used.add(k);
+    }
+    if (picked.length < PAGE_SIZE) {
+      var rest = unmasteredKeys().filter(function (x) { return !used.has(x); });
+      shuffle(rest);
+      state.randDeck = rest;
+      while (picked.length < PAGE_SIZE && state.randDeck.length) {
+        var k2 = state.randDeck.shift();
+        if (state.mastered.has(k2) || used.has(k2)) continue;
+        picked.push(k2); used.add(k2);
+      }
+    }
+    return picked;
+  }
+
+  function nextRandomGroup(record) {
+    var group = dealRandomGroup();
+    state.revealed = false;
+    if (record) {
+      state.randGroups = state.randGroups.slice(0, state.randPos + 1);
+      state.randGroups.push(group);
+      state.randPos = state.randGroups.length - 1;
+    } else {
+      state.randGroups = [group];
+      state.randPos = 0;
+    }
+    state.pageKeys = group;
+  }
+
+  function buildInitialPage() {
+    state.revealed = false;
+    state.randDeck = [];
+    state.randGroups = [];
+    state.randPos = -1;
+    if (state.mode === 'rand') nextRandomGroup(false);
+    else buildSeqPage(0);
+  }
+
+  function goPrev() {
+    if (!state.pageKeys.length) return;
+    if (state.mode === 'seq') {
+      var pp = lastNonEmptyChunk(state.page - 1);
+      if (pp !== -1) {
+        state.page = pp;
+        state.pageKeys = chunkKeys(pp);
+        state.revealed = false;
+        render();
+      }
+    } else if (state.randPos > 0) {
+      state.randPos--;
+      state.pageKeys = state.randGroups[state.randPos];
+      state.revealed = false;
+      render();
+    }
+  }
+
+  function goNext() {
+    if (state.mode === 'seq') {
+      var np = firstNonEmptyChunk(state.page + 1);
+      if (np !== -1) {
+        state.page = np;
+        state.pageKeys = chunkKeys(np);
+        state.revealed = false;
+        render();
+      } else if (state.filter && unmasteredKeys().length === 0 && state.pageKeys.length) {
+        state.pageKeys = [];
+        state.revealed = false;
+        render();
+      }
+    } else {
+      nextRandomGroup(true);
+      render();
+    }
+  }
+
+  function setMastered(key, val, rowEl) {
+    if (!wordByKey.has(key)) return;
+    if (val) state.mastered.add(key); else state.mastered.delete(key);
+    if (val) {
+      state.randDeck = state.randDeck.filter(function (k) { return k !== key; });
+    } else if (state.mode === 'rand' && !state.randDeck.some(function (k) { return k === key; })) {
+      var idx = Math.floor(Math.random() * (state.randDeck.length + 1));
+      state.randDeck.splice(idx, 0, key);
+    }
+    if (rowEl) {
+      rowEl.classList.toggle('is-mastered', !!val);
+      if (val) {
+        rowEl.classList.remove('stamp-in');
+        void rowEl.offsetWidth;
+        rowEl.classList.add('stamp-in');
+      } else {
+        rowEl.classList.remove('stamp-in');
+      }
+    }
+    saveLocal();
+    renderStats();
+    renderMeta();
+    renderFooter();
+  }
+
+  function resetAll(skipConfirm) {
+    if (!WORDS.length) return;
+    if (!skipConfirm && !window.confirm('确定清空全部「已掌握」标记吗？')) return;
+    state.mastered.clear();
+    state.randDeck = [];
+    saveLocal();
+    if (state.mode === 'seq') {
+      buildSeqPage(state.page);
+    } else {
+      state.randGroups = [];
+      state.randPos = -1;
+      nextRandomGroup(false);
+    }
+    render();
+    if (!skipConfirm) toast('已清空全部掌握进度');
+  }
+
+  function reviewAll() {
+    state.mode = 'seq';
+    state.filter = false;
+    state.randGroups = [];
+    state.randPos = -1;
+    state.randDeck = [];
+    buildSeqPage(0);
+    savePrefs();
+    render();
+  }
+
+  /* ── 渲染 ───────────────────────────────── */
+  function render() {
+    renderControls();
+    renderStats();
+    renderMeta();
+    renderRows();
+    renderFooter();
+  }
+
+  function renderControls() {
+    $('#app').dataset.dir = state.dir;
+    Array.prototype.forEach.call(document.querySelectorAll('#dirSeg button'), function (b) {
+      var on = b.dataset.dir === state.dir;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'), function (b) {
+      var on = b.dataset.mode === state.mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#filterToggle').checked = state.filter;
+    $('#filterWrap').classList.toggle('is-hidden', state.mode !== 'seq');
+  }
+
+  function renderStats() {
+    var total = WORDS.length;
+    var mastered = countMastered();
+    var pct = total ? Math.round(mastered / total * 100) : 0;
+    $('#masteredCount').textContent = mastered;
+    $('#totalCount').textContent = total;
+    $('#progressFill').style.width = pct + '%';
+    $('#progressBar').setAttribute('aria-valuenow', pct);
+    $('#brandSub').textContent = '高中英语备考词表 · 共 ' + total + ' 词';
+  }
+
+  function renderMeta() {
+    var dirLabel = state.dir === 'en2zh' ? '英译中' : '中译英';
+    var modeLabel = state.mode === 'seq' ? '顺序记忆' : '随机记忆';
+    $('#sheetTitle').textContent = dirLabel + ' · ' + modeLabel;
+    var total = WORDS.length;
+    var mastered = countMastered();
+    var un = total - mastered;
+    var meta;
+    if (state.mode === 'seq') {
+      meta = state.filter ? ('仅未掌握 · 剩余 ' + un + ' 词') : ('全部 ' + total + ' 词 · 已掌握 ' + mastered + ' 词');
+    } else {
+      meta = '仅未掌握 · 词池剩余 ' + un + ' 词';
+    }
+    $('#sheetMeta').textContent = meta;
+  }
+
+  function renderRows() {
+    var rowsEl = $('#rows');
+    var emptyEl = $('#emptyState');
+    var btn = $('#translateBtn');
+    var keys = state.pageKeys || [];
+    rowsEl.innerHTML = '';
+    if (!keys.length) {
+      rowsEl.hidden = true;
+      emptyEl.hidden = false;
+      renderEmpty();
+      btn.disabled = true;
+      btn.classList.remove('is-open');
+      btn.textContent = '翻译';
+      btn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    rowsEl.hidden = false;
+    emptyEl.hidden = true;
+    btn.disabled = false;
+    btn.classList.remove('is-open');
+    btn.textContent = '翻译';
+    btn.setAttribute('aria-pressed', 'false');
+
+    var frag = document.createDocumentFragment();
+    keys.forEach(function (k) {
+      var w = wordByKey.get(k);
+      if (!w) return;
+      var prompt = state.dir === 'en2zh' ? w.en : w.zh;
+      var answer = state.dir === 'en2zh' ? w.zh : w.en;
+      var isM = state.mastered.has(k);
+      var li = document.createElement('li');
+      li.className = 'row' + (isM ? ' is-mastered' : '');
+      li.dataset.key = k;
+      li.innerHTML =
+        '<span class="row-no">' + escapeHtml(w.num) + '</span>' +
+        '<div class="prompt"><span class="prompt-text">' + escapeHtml(prompt) + '</span></div>' +
+        '<div class="answer">' +
+          '<span class="answer-wait" aria-hidden="true"></span>' +
+          '<span class="answer-text">' + escapeHtml(answer) + '</span>' +
+          '<span class="stamp" aria-hidden="true">已掌握</span>' +
+        '</div>' +
+        '<label class="master">' +
+          '<input type="checkbox" class="master-check"' + (isM ? ' checked' : '') + ' aria-label="标记已掌握：' + escapeHtml(w.en) + '">' +
+          '<span class="master-box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>' +
+          '<span class="master-label">已掌握</span>' +
+        '</label>';
+      frag.appendChild(li);
+    });
+    rowsEl.appendChild(frag);
+  }
+
+  function renderEmpty() {
+    var total = WORDS.length;
+    var all = total > 0 && countMastered() === total;
+    $('#emptyTitle').textContent = all ? '全部单词都已掌握' : '未掌握的词已清零';
+    $('#emptyDesc').textContent = all
+      ? '这一轮 ' + total + ' 个词都盖上了「已掌握」的章。可以回顾全部单词，或者重置进度再刷一轮。'
+      : '当前筛选条件下没有可以显示的单词了。';
+    $('#emptyReview').textContent = '回顾全部单词';
+  }
+
+  function renderFooter() {
+    var pagerEl = $('#pager');
+    var prevBtn = $('#prevBtn');
+    var nextBtn = $('#nextBtn');
+    var info = $('#pagerInfo');
+    var empty = !state.pageKeys || !state.pageKeys.length;
+    pagerEl.classList.toggle('is-hidden', empty);
+    if (empty) {
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      info.textContent = '';
+      return;
+    }
+    if (state.mode === 'seq') {
+      info.textContent = '第 ' + (state.page + 1) + ' / ' + totalChunks() + ' 页';
+      prevBtn.textContent = '← 上一页';
+      nextBtn.textContent = '下一页 →';
+      prevBtn.disabled = lastNonEmptyChunk(state.page - 1) === -1;
+      var np = firstNonEmptyChunk(state.page + 1);
+      nextBtn.disabled = !(np !== -1 || (state.filter && unmasteredKeys().length === 0));
+    } else {
+      info.textContent = '第 ' + (state.randPos + 1) + ' 组';
+      prevBtn.textContent = '← 上一组';
+      nextBtn.textContent = '换一组 →';
+      prevBtn.disabled = state.randPos <= 0;
+      nextBtn.disabled = false;
+    }
+  }
+
+  function toggleReveal() {
+    if (!state.pageKeys.length) return;
+    state.revealed = !state.revealed;
+    var btn = $('#translateBtn');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#rows .row'));
+    if (state.revealed) {
+      rows.forEach(function (row, i) {
+        row.style.setProperty('--rd', (i * 70) + 'ms');
+        row.classList.add('is-revealed');
+      });
+      btn.classList.add('is-open');
+      btn.textContent = '收起答案';
+    } else {
+      rows.forEach(function (row) {
+        row.classList.remove('is-revealed');
+        row.style.removeProperty('--rd');
+      });
+      btn.classList.remove('is-open');
+      btn.textContent = '翻译';
+    }
+    btn.setAttribute('aria-pressed', state.revealed ? 'true' : 'false');
+  }
+
+  /* ── 事件 ───────────────────────────────── */
+  function bindEvents() {
+    $('#dirSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-dir]');
+      if (!b || b.dataset.dir === state.dir) return;
+      state.dir = b.dataset.dir;
+      state.revealed = false;
+      savePrefs();
+      render();
+    });
+
+    $('#modeSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-mode]');
+      if (!b || b.dataset.mode === state.mode) return;
+      state.mode = b.dataset.mode;
+      state.revealed = false;
+      if (state.mode === 'rand') {
+        state.randDeck = [];
+        state.randGroups = [];
+        state.randPos = -1;
+        nextRandomGroup(false);
+      } else {
+        buildSeqPage(0);
+      }
+      savePrefs();
+      render();
+    });
+
+    $('#filterToggle').addEventListener('change', function (e) {
+      state.filter = e.target.checked;
+      buildSeqPage(0);
+      savePrefs();
+      render();
+    });
+
+    $('#translateBtn').addEventListener('click', toggleReveal);
+    $('#prevBtn').addEventListener('click', goPrev);
+    $('#nextBtn').addEventListener('click', goNext);
+    $('#resetBtn').addEventListener('click', function () { resetAll(false); });
+    $('#emptyReset').addEventListener('click', function () { resetAll(false); });
+    $('#emptyReview').addEventListener('click', reviewAll);
+
+    $('#rows').addEventListener('change', function (e) {
+      var cb = e.target.closest('.master-check');
+      if (!cb) return;
+      var row = cb.closest('.row');
+      if (!row) return;
+      setMastered(row.dataset.key, cb.checked, row);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      if (e.key === ' ' || e.code === 'Space') {
+        if (t && t.closest && t.closest('button, a, label')) return;
+        e.preventDefault();
+        toggleReveal();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goNext();
+      }
+    });
+  }
+
+  function init() {
+    // 清理不属于当前固化词库的旧进度
+    loadPrefs();
+    loadMastered();
+    bindEvents();
+    buildInitialPage();
+    render();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+          console.warn('[vocab] sw register failed:', err);
+        });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.__vocab = {
+    state: state,
+    words: WORDS,
+    render: render,
+    toggleReveal: toggleReveal,
+    setMastered: setMastered,
+    resetAll: resetAll
+  };
+})();
+
+</script>
+</body>
+</html>
